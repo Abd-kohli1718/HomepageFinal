@@ -541,6 +541,179 @@
       transform: translateX(200%) skewX(-20deg);
     }
   }
+
+  /* ===== NEW CYBERPUNK SYSTEM STYLES ===== */
+
+  /* Auth scanline overlay */
+  .auth-scanline-overlay {
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.15) 2px,
+      rgba(0, 0, 0, 0.15) 4px
+    );
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  /* Terminal line appear animation */
+  .terminal-line-appear {
+    animation: terminalFadeIn 0.3s ease-out;
+  }
+
+  @keyframes terminalFadeIn {
+    from {
+      opacity: 0;
+      transform: translateX(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Dashboard scrolling text */
+  .dashboard-scroll-text {
+    animation: scrollText 20s linear infinite;
+  }
+
+  @keyframes scrollText {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  /* Auth progress bar */
+  .auth-progress-bar {
+    animation: authProgress 1.5s ease-out forwards;
+  }
+
+  @keyframes authProgress {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  /* Auth bar animation */
+  .auth-bar-animate {
+    animation: authBarPulse 0.6s ease-in-out infinite alternate;
+  }
+
+  @keyframes authBarPulse {
+    from {
+      height: 8px;
+      background: rgba(255, 251, 0, 0.2);
+    }
+    to {
+      height: 32px;
+      background: rgba(255, 251, 0, 0.8);
+    }
+  }
+
+  /* Team step animate */
+  .team-step-animate {
+    animation: stepSlideIn 0.4s ease-out;
+  }
+
+  @keyframes stepSlideIn {
+    from {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Neon border glow */
+  .neon-border {
+    border: 1px solid rgba(255, 251, 0, 0.3);
+    box-shadow: 0 0 10px rgba(255, 251, 0, 0.1), inset 0 0 10px rgba(255, 251, 0, 0.05);
+    transition: all 0.3s ease;
+  }
+
+  .neon-border:hover {
+    border-color: rgba(255, 251, 0, 0.6);
+    box-shadow: 0 0 20px rgba(255, 251, 0, 0.3), inset 0 0 15px rgba(255, 251, 0, 0.1);
+  }
+
+  /* Cyberpunk typing cursor */
+  .cyber-cursor {
+    display: inline-block;
+    width: 8px;
+    height: 1em;
+    background: #fffb00;
+    animation: cursorBlink 0.8s step-end infinite;
+    vertical-align: text-bottom;
+    margin-left: 2px;
+  }
+
+  @keyframes cursorBlink {
+    from, to { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* System status pulse */
+  .status-pulse {
+    animation: statusPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes statusPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  /* Holographic card effect for new pages */
+  .holo-card {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 251, 0, 0.15);
+    backdrop-filter: blur(8px);
+    transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  .holo-card:hover {
+    border-color: rgba(255, 251, 0, 0.4);
+    background: rgba(255, 251, 0, 0.05);
+    box-shadow: 0 0 30px rgba(255, 251, 0, 0.15);
+    transform: translateY(-2px);
+  }
+
+  /* Animated progress bar */
+  .cyber-progress {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cyber-progress::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 251, 0, 0.3), transparent);
+    animation: progressShine 2s infinite;
+  }
+
+  @keyframes progressShine {
+    to { left: 100%; }
+  }
+
+  /* Glitch hover for interactive elements */
+  .glitch-hover {
+    transition: all 0.1s;
+  }
+
+  .glitch-hover:hover {
+    text-shadow: 2px 0 #ff003c, -2px 0 #00f0ff;
+    animation: jitter 0.1s infinite;
+  }
 }
 
 /* --- ADDITIVE MOBILE RESPONSIVE ADAPTATIONS --- */
